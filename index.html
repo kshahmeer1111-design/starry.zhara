@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Starry Zahara</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0b0f19, #1e1b4b, #2e1065, #020617);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* SCREEN 1: Welcome Page */
+        .surprise-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 20px;
+        }
+
+        .surprise-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100vh) scale(0.9);
+        }
+
+        .mystery-title {
+            font-size: 2.2rem;
+            color: #ffe57f;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(255, 229, 127, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .mystery-subtext {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .welcome-gif {
+            width: 180px;
+            height: 180px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .magic-btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            color: #020617;
+            padding: 16px 45px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 45px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 7s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* SCREEN 2: MAIN CARD CONTAINER */
+        .container {
+            max-width: 520px;
+            width: 92%;
+            padding: 30px 25px;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0.92) translateY(20px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            background: linear-gradient(to right, #ffe57f, #ffffff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            filter: drop-shadow(0 2px 10px rgba(255,229,127,0.3));
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            color: #34d399;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Photo Frame Size */
+        .gif-display {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 22px auto;
+            border-radius: 50%;
+            border: 3px solid #ffd700;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            background: #020617;
+        }
+
+        .gif-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wishes-box {
+            background: rgba(2, 6, 23, 0.6);
+            padding: 18px 24px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            min-height: 85px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-left: 4px solid #ffd700;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .wishes-box p {
+            margin: 0;
+            font-size: 1.08rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .wish-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .wish-btn:hover, .wish-btn.active {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #020617;
+            border-color: transparent;
+            font-weight: 600;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        .next-stage-btn {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .next-stage-btn:hover {
+            box-shadow: 0 5px 25px rgba(239, 68, 68, 0.7);
+            transform: scale(1.02);
+        }
+
+        /* ⏰ CLOCK & CAKE CUT STAGE */
+        .cake-area {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .clock-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border: 4px solid #ffd700;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.3);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .clock-center {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .clock-hand-hour {
+            position: absolute;
+            width: 4px;
+            height: 25px;
+            background: #ffffff;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(30deg);
+            border-radius: 4px;
+        }
+
+        .clock-hand-minute {
+            position: absolute;
+            width: 3px;
+            height: 38px;
+            background: #ffd700;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(180deg);
+            border-radius: 3px;
+            animation: spinMinute 8s linear infinite;
+        }
+
+        @keyframes spinMinute {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .notice-text {
+            font-size: 1.2rem;
+            color: #ffe57f;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .cake {
+            position: relative;
+            width: 150px;
+            height: 100px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 150px;
+            height: 75px;
+            background: #4a2810;
+            bottom: 0;
+            border-radius: 12px 12px 0 0;
+            box-shadow: inset 0 8px #f472b6, 0 5px 15px rgba(0,0,0,0.4);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cake-layer::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 14px;
+            background: #fff5f5;
+            border-radius: 12px 12px 0 0;
+            top: 0;
+            left: 0;
+        }
+
+        .candle {
+            position: absolute;
+            width: 8px;
+            height: 38px;
+            background: linear-gradient(#38bdf8, #bae6fd);
+            top: -38px;
+            left: 71px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .flame {
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            background: #f97316;
+            border-radius: 50% 50% 20% 20%;
+            top: -20px;
+            left: -2px;
+            box-shadow: 0 0 10px #facc15, 0 0 25px #f97316;
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.15) rotate(3deg); }
+        }
+
+        .cake.cut .cake-layer {
+            width: 70px;
+            border-radius: 12px 0 0 0;
+        }
+        .cake.cut .cake-layer::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 75px;
+            background: #361c0b;
+            left: 80px;
+            border-radius: 0 12px 0 0;
+            box-shadow: inset 0 8px #f472b6;
+        }
+        .cake.cut .flame { display: none; }
+        .cake.cut .candle { transform: translateY(15px) rotate(60deg); opacity: 0.3; }
+
+        /* 🔥 PREMIUM POP-UP BOX STYLES */
+        .birthday-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .birthday-popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-box {
+            background: linear-gradient(135deg, #1e1b4b, #311042);
+            padding: 35px 30px;
+            border-radius: 24px;
+            max-width: 440px;
+            width: 88%;
+            text-align: center;
+            border: 2px solid #ffd700;
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+            transform: scale(0.7) translateY(50px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .birthday-popup-overlay.show .popup-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .popup-title {
+            font-size: 2rem;
+            color: #ffd700;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .popup-msg {
+            font-size: 1.25rem;
+            color: #ffffff;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .close-popup-btn {
+            background: linear-gradient(135deg, #34d399, #059669);
+            color: #020617;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 211, 153, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .close-popup-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(52, 211, 153, 0.7);
+        }
+
+        audio { display: none; }
+        
+        .footer-note {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Theme Song Fixed For Match -->
+    <audio id="magicSong" loop>
+        <source src="birthday_theme.mp4" type="audio/mp4">
+    </audio>
+
+    <!-- SCREEN 1 -->
+    <div class="surprise-screen" id="welcomeScreen">
+        <div class="mystery-title">🎁 Starry Zahara's Mystery Box</div>
+        <div class="mystery-subtext">A beautifully curated cosmic surprise is waiting inside...</div>
+        <img class="welcome-gif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWRxbzVvZ2UzcWZpbnVxY2tiNWtiZndoYTJvMHZ2ZzF5NDFqZXhhYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aTtBDAW71UiiDoI9pf/giphy.gif" alt="Mystery Surprise Pack">
+        <button class="magic-btn" onclick="revealMagic()">Watch Magic ✨</button>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div class="container" id="mainCard">
+        <h1>✨ Happy Birthday, Starry Zahara! ✨</h1>
+        <div class="subtitle">⭐ To The Starry Zahara ⭐</div>
+        
+        <div id="wishesContent">
+            <!-- Photo Frame with Zahara's Photo -->
+            <div class="gif-display">
+                <img id="zaharaPhoto" src="zahara.png" onerror="this.src='zahara.png.png'; this.onerror=function(){this.src='zahara.png.jpg'};" alt="Starry Zahara">
+            </div>
+
+            <div class="wishes-box" id="wishesDisplay">
+                <p>🎉 Click the cosmic blessing buttons below to unlock your special birthday wishes!</p>
+            </div>
+
+            <div class="btn-container">
+                <button class="wish-btn" onclick="updateWish('joy', this)">🌟 Happiness</button>
+                <button class="wish-btn" onclick="updateWish('success', this)">💼 Success & Health</button>
+                <button class="wish-btn" onclick="updateWish('future', this)">🚀 Future Dreams</button>
+                <button class="wish-btn" onclick="updateWish('friend', this)">🎈 Friendship</button>
+            </div>
+
+            <button class="next-stage-btn" onclick="openClockStage()">Next: Cut the Cake 🎂</button>
+        </div>
+
+        <!-- ⏰ Clock & Cake Stage -->
+        <div class="cake-area" id="cakeSection">
+            <div class="clock-container">
+                <div class="clock-center"></div>
+                <div class="clock-hand-hour"></div>
+                <div class="clock-hand-minute"></div>
+            </div>
+
+            <div class="notice-text" id="cakeNotice">⏳ Clock is ticking! Click on the Delicious Cake to slice it! 🔪</div>
+            
+            <div class="cake" id="interactiveCake" onclick="performCakeCut()">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="cake-layer"></div>
+            </div>
+        </div>
+
+        <p class="footer-note">✨ Sending pure respect & best wishes to an amazing friend! ✨</p>
+    </div>
+
+    <!-- 🎁 SURPRISE 22ND POP-UP WINDOW -->
+    <div class="birthday-popup-overlay" id="agePopup">
+        <div class="popup-box">
+            <div class="popup-title">🥳 Chapter 22 Unlocked! 👑</div>
+            <div class="popup-msg">✨ Happy 22nd Birthday, Starry Zahara! May this new chapter of your life be filled with massive success, endless joy, and absolute magic! 🌟✨</div>
+            <button class="close-popup-btn" onclick="closePopup()">Thank You! ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const customWishes = {
+            joy: "🎂 May this beautiful day bring you endless laughter, glowing smiles, absolute peace of mind, and a year filled with wonderful core memories, Starry Zahara!",
+            success: "🤲 I pray that you are blessed with excellent health, exceptional growth in your career/studies, and the determination to conquer every milestone.",
+            future: "✨ May all your pure, honest, and biggest dreams turn into reality. Keep shining brighter than the stars every single day of your journey!",
+            friend: "🎈 Thank you for being such an incredibly supportive, kind, and wonderful human being. Wishing you a fabulous and truly memorable birthday ahead!"
+        };
+
+        function generateMagicParticles(amount = 20) {
+            const icons = ['❤️', '✨', '🎈', '⭐', '🎉', '🌟'];
+            for (let i = 0; i < amount; i++) {
+                setTimeout(() => {
+                    const spark = document.createElement('div');
+                    spark.className = 'particle';
+                    spark.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                    spark.style.left = Math.random() * 100 + 'vw';
+                    spark.style.animationDuration = (Math.random() * 3 + 4) + 's'; 
+                    spark.style.fontSize = (Math.random() * 12 + 18) + 'px';
+                    document.body.appendChild(spark);
+                }, i * 220);
+            }
+        }
+
+        function revealMagic() {
+            document.getElementById('magicSong').play().catch(err => console.log("Audio info:", err));
+            generateMagicParticles(20);
+            document.getElementById('welcomeScreen').classList.add('hide');
+            document.getElementById('mainCard').classList.add('show');
+        }
+
+        function updateWish(type, element) {
+            document.getElementById('wishesDisplay').innerHTML = `<p>${customWishes[type]}</p>`;
+            const allBtns = document.querySelectorAll('.wish-btn');
+            allBtns.forEach(b => b.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function openClockStage() {
+            document.getElementById('wishesContent').style.display = 'none';
+            document.getElementById('cakeSection').style.display = 'flex';
+        }
+
+        function performCakeCut() {
+            const cakeObj = document.getElementById('interactiveCake');
+            if (!cakeObj.classList.contains('cut')) {
+                cakeObj.classList.add('cut');
+                document.getElementById('cakeNotice').innerHTML = "🎉 Celebration Complete! Happy 22nd Birthday! 🥳❤️";
+                generateMagicParticles(50);
+                
+                // Triggers the special Pop-up after 600ms for massive impact
+                setTimeout(() => {
+                    document.getElementById('agePopup').classList.add('show');
+                }, 600);
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('agePopup').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
